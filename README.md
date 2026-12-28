@@ -48,9 +48,12 @@ Solo hace falta hacerlo en el equipo de quien comparte los datos con el council.
 > [!NOTE]
 > Guarda tu `.env` solo en tu equipo. Comparte el ZIP original del release con el council.
 
-### Antes de la raid
+### Antes de la raid · Abre `sync.bat` en Windows
 
-Ejecuta **`tools\wcl_sync\sync.bat`**. Cuando termine, en WoW escribe **`/rc guild`**, pulsa **Import**, pega con **Ctrl+V** y pulsa **Accept**. Si falla el portapapeles, copia el texto de `tools\wcl_sync\guild_data.txt`.
+1. Abre el **Explorador de archivos** y ve a la carpeta donde descomprimiste el ZIP. Entra en **tools** y luego en **wcl_sync**.
+2. Haz **doble clic en `sync.bat`**. Si Windows oculta las extensiones, lo verás como **sync**. Se abrirá una ventana de comandos.
+3. Deja la ventana abierta hasta ver **Copied to the clipboard**. Si aparece **Waiting for Warcraft Logs**, espera. El sincronizador continuará solo a la hora que indica. Cuando te pida pulsar una tecla, puedes cerrar la ventana.
+4. En WoW, escribe **`/rc guild`**, pulsa **Import**, pega con **Ctrl+V** y pulsa **Accept**. Si la herramienta guardó el archivo pero falló el portapapeles, abre **`guild_data.txt`** en la misma carpeta y copia todo su contenido.
 
 ## 3. Reparte el botín
 
