@@ -174,6 +174,8 @@ Durante la primera noche, comparad la recomendación con lo que habría decidido
 
 ## Para quien toque el código
 
+Para preparar el ZIP desde la raíz del repositorio, ejecuta `py -3 tools\build_forever.py`. Se crea `dist/NOFAME-Loot-Council-Forever.zip`. Adjunta ese fichero en **Assets** del release de GitHub.
+
 | Fichero | Qué hace |
 |---|---|
 | `Classes/Services/CandidateScore.lua` | Fórmula de la nota y el orden |

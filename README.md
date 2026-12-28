@@ -1,34 +1,42 @@
-# N O F A M E Loot Council
+<p align="center">
+  <img src="docs/images/nofame-banner.png" alt="N O F A M E Loot Council" width="920">
+</p>
 
-Guía rápida para el raid leader de WoW Forever. Instala el fork en tu equipo y en el de quienes votan en el council. El resto de los raiders puede seguir usando RCLootCouncil oficial.
+<p align="center"><strong>Addon de botín para la hermandad N O F A M E en WoW Forever</strong></p>
+
+> [!IMPORTANT]
+> Descarga **`NOFAME-Loot-Council-Forever.zip`** en **Assets** de la versión más reciente. Dentro vienen el addon y la herramienta de Warcraft Logs. [Ir a Releases](https://github.com/Othrondir/NOFAMELootCouncil/releases)
 
 ## 1. Instala el addon
 
-1. Cierra WoW y descomprime el ZIP de NOFAME.
-2. Abre `World of Warcraft\_forever_\Interface\AddOns`. Si ya hay una carpeta `RCLootCouncil`, muévela fuera de `AddOns` como copia de seguridad.
-3. Copia la carpeta `RCLootCouncil` del ZIP a `AddOns`, con ese mismo nombre. Deja la carpeta `tools` donde descomprimiste el ZIP. Si usas un gestor de addons, desactiva la actualización automática de RCLootCouncil.
-4. Abre WoW y comprueba que **N O F A M E Loot Council** está activado en **AddOns**.
+1. Cierra WoW y descomprime el ZIP.
+2. Copia **`RCLootCouncil`** a `World of Warcraft\_forever_\Interface\AddOns`. Si ya existe, muévela primero fuera de `AddOns` como copia de seguridad. Deja **`tools`** donde descomprimiste el ZIP.
+3. En WoW, activa **N O F A M E Loot Council** en **AddOns**.
 
-## 2. Prueba que funciona
+> [!TIP]
+> Prueba el addon fuera de grupo y de combate. Escribe **`/rc demo`** y pulsa **Start** para ver una votación simulada.
 
-Fuera de grupo y de combate, escribe `/rc demo` y pulsa **Start**. Verás varios candidatos simulados, puntuaciones y un **BiS** marcado. Pulsa **Abort** para salir.
+Instala NOFAME en el equipo del raid leader y en el de quienes votan en el council. Los demás raiders pueden seguir usando RCLootCouncil oficial. Si usas un gestor de addons, pon RCLootCouncil en **Ignore** para evitar que sustituya el fork.
 
-## 3. Carga los datos de Warcraft Logs
+## 2. Carga los datos de Warcraft Logs
 
-**Solo la primera vez.** Instala [Python 3.8 o posterior](https://www.python.org/downloads/) y crea un cliente en [Warcraft Logs](https://www.warcraftlogs.com/api/clients/). En `tools\wcl_sync`, copia `.env.example` a un fichero llamado `.env`. Rellena `WCL_CLIENT_ID` y `WCL_CLIENT_SECRET` con tus credenciales y guarda ese fichero en tu equipo.
+Solo hace falta hacerlo en el equipo de quien comparte los datos con el council.
 
-**Antes de la raid.** Ejecuta `tools\wcl_sync\sync.bat`. Cuando diga *Copied to the clipboard*, abre `/rc guild` en WoW, pulsa **Import**, pega con **Ctrl+V** y pulsa **Accept**. Si falla el portapapeles, copia todo el texto de `tools\wcl_sync\guild_data.txt`. Si la herramienta se queda esperando por la cuota de Warcraft Logs, déjala abierta para que se reanude.
+| Cuándo | Qué hacer |
+| --- | --- |
+| **Primera vez** | Instala [Python 3.8 o posterior](https://www.python.org/downloads/) y crea un cliente en [Warcraft Logs](https://www.warcraftlogs.com/api/clients/). En `tools\wcl_sync`, copia `.env.example` a `.env` y rellena `WCL_CLIENT_ID` y `WCL_CLIENT_SECRET`. |
+| **Antes de la raid** | Abre `tools\wcl_sync\sync.bat`. Cuando termine, en WoW escribe `/rc guild`, pulsa **Import**, pega con **Ctrl+V** y pulsa **Accept**. Si falla el portapapeles, copia el texto de `tools\wcl_sync\guild_data.txt`. |
 
-## 4. Reparte el botín en raid
+## 3. Reparte el botín
 
-1. Como líder de la banda o **Master Looter**, usa `/rc council` para elegir quién vota. Si WoW te pregunta si quieres usar el addon para la raid, pulsa **Yes**.
-2. Cuando aparezca la ventana de sesión de botín, pulsa **Start**. El addon comparte los datos con el council. Puedes reenviarlos con `/rc guild` → **Share**.
-3. Los raiders pulsan **Interested** o **Pass**. El council revisa **Recommended** y el responsable entrega el objeto con **Award**.
+El raid leader elige a los votantes con **`/rc council`** y pulsa **Start** en la sesión de botín. Los raiders responden **Interested** o **Pass**. Para dar el objeto al recomendado, el responsable pulsa **Award**.
 
 Basado en [RCLootCouncil de Potdisc](https://github.com/evil-morfar/RCLootCouncil2).
 
-## Para preparar el ZIP
+---
 
-Desde la raíz del repositorio, ejecuta `py -3 tools\build_forever.py`. Encontrarás `NOFAME-Loot-Council-Forever.zip` en `dist`.
+<p align="center"><strong>Nos vemos en la raid.</strong></p>
 
-Consulta la [guía de referencia y configuración](docs/NOFAME.md) para ajustar la puntuación y resolver problemas.
+<p align="center">
+  <img src="docs/images/elpo-jon-feliz-navidad.gif" alt="Elpo Jon pregunta dónde está el signup" width="480">
+</p>

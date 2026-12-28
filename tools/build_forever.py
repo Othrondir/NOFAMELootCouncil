@@ -15,6 +15,7 @@ RUNTIME_DIRS = {"Classes", "Core", "Forever", "Libs", "Locale", "Modules", "Patc
 MEDIA_TYPES = {".blp", ".dds", ".tga", ".ogg", ".mp3", ".wav", ".ttf", ".otf"}
 OLD_MEDIA = {Path("Media/logo.tga"), Path("Media/rc_banner.tga")}
 SYNC_FILES = ("sync.bat", "wcl_sync.py", "guild_data.py", ".env.example")
+GUIDE_IMAGES = (Path("docs/images/nofame-banner.png"), Path("docs/images/elpo-jon-feliz-navidad.gif"))
 
 
 def read(path):
@@ -74,14 +75,14 @@ def addon_files():
 
 def build():
     files = addon_files()
-    guide = read(Path("README.md")).decode("utf-8")
-    quickstart = guide.split("## Para preparar el ZIP", 1)[0].rstrip() + "\n"
     OUT.parent.mkdir(exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=OUT.parent, suffix=".tmp", delete=False) as handle:
         build_path = Path(handle.name)
     try:
         with ZipFile(build_path, "w", ZIP_DEFLATED) as archive:
-            archive.writestr("README.md", quickstart)
+            archive.writestr("README.md", read(Path("README.md")))
+            for path in GUIDE_IMAGES:
+                archive.writestr(path.as_posix(), read(path))
             for path, data in files.items():
                 archive.writestr("RCLootCouncil/" + path.as_posix(), data)
             for name in SYNC_FILES:
