@@ -22,10 +22,35 @@ Instala NOFAME en el equipo del raid leader y en el de quienes votan en el counc
 
 Solo hace falta hacerlo en el equipo de quien comparte los datos con el council.
 
-| Cuándo | Qué hacer |
-| --- | --- |
-| **Primera vez** | Instala [Python 3.8 o posterior](https://www.python.org/downloads/) y crea un cliente en [Warcraft Logs](https://www.warcraftlogs.com/api/clients/). En `tools\wcl_sync`, copia `.env.example` a `.env` y rellena `WCL_CLIENT_ID` y `WCL_CLIENT_SECRET`. |
-| **Antes de la raid** | Abre `tools\wcl_sync\sync.bat`. Cuando termine, en WoW escribe `/rc guild`, pulsa **Import**, pega con **Ctrl+V** y pulsa **Accept**. Si falla el portapapeles, copia el texto de `tools\wcl_sync\guild_data.txt`. |
+### Primera vez · Crea el cliente en Warcraft Logs
+
+1. Instala [Python 3.8 o posterior](https://www.python.org/downloads/). En el instalador de Windows, marca **Add Python to PATH**.
+2. Inicia sesión en [Manage Your Clients](https://www.warcraftlogs.com/api/clients/) y pulsa **Create Client**.
+3. Rellena el formulario.
+   - En **Application name**, escribe `NOFAME Loot Council - Guild log sync`.
+   - Deja **Redirect URLs** vacío. Si el formulario pide una URL, escribe `http://localhost`.
+   - Deja desmarcada la casilla **Public Client**.
+4. Pulsa **Create** y copia el **Client ID** y el **Client Secret** que te muestra Warcraft Logs.
+
+### Crea el archivo `.env` en Windows
+
+1. En la carpeta donde descomprimiste el ZIP, abre **`tools\wcl_sync`**. Ahí verás `sync.bat` y la plantilla `.env.example`.
+2. Haz una copia de **`.env.example`** en esa misma carpeta y renómbrala **`.env`**. Activa **Extensiones de nombre de archivo** en el Explorador para comprobar que se llama exactamente `.env`, sin `.txt` al final.
+3. Abre `.env` con el **Bloc de notas**. Pega el **Client ID** después del primer `=` y el **Client Secret** después del segundo. Sustituye los valores de ejemplo por los tuyos.
+
+   ```dotenv
+   WCL_CLIENT_ID=tu-client-id
+   WCL_CLIENT_SECRET=tu-client-secret
+   ```
+
+4. Guarda con **Ctrl+S**. El archivo `.env` debe quedar al lado de `sync.bat`.
+
+> [!NOTE]
+> Guarda tu `.env` solo en tu equipo. Comparte el ZIP original del release con el council.
+
+### Antes de la raid
+
+Ejecuta **`tools\wcl_sync\sync.bat`**. Cuando termine, en WoW escribe **`/rc guild`**, pulsa **Import**, pega con **Ctrl+V** y pulsa **Accept**. Si falla el portapapeles, copia el texto de `tools\wcl_sync\guild_data.txt`.
 
 ## 3. Reparte el botín
 
